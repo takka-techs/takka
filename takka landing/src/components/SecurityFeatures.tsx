@@ -80,7 +80,7 @@ export function SecurityFeatures() {
                  <div className="text-xs font-mono text-muted-foreground text-left">Takka Log System</div>
                </div>
 
-               <div className="space-y-4 font-mono text-sm rtl:text-right ltr:text-left">
+               <div dir="ltr" className="space-y-4 font-mono text-xs sm:text-sm text-left">
                   <div className="flex gap-4 items-center bg-secondary/50 p-3 rounded-lg border border-border/50">
                     <span className="text-green-500 shrink-0">[10:00 AM]</span>
                     <span className="text-foreground">Backup saved securely to Cloud Server.</span>

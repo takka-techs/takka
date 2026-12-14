@@ -58,7 +58,7 @@ export function InteractiveTour() {
         <div className="flex flex-col lg:flex-row gap-12 items-center max-w-6xl mx-auto">
           
           {/* Interactive Screen side */}
-          <div className="w-full lg:w-3/5 h-[450px] relative rounded-3xl border border-border bg-card shadow-2xl p-4 overflow-hidden">
+          <div className="w-full lg:w-3/5 h-[260px] sm:h-[380px] lg:h-[450px] relative rounded-3xl border border-border bg-card shadow-2xl p-3 sm:p-4 overflow-hidden">
              {/* Dynamic Background */}
              <AnimatePresence mode="wait">
                <motion.div 
@@ -93,6 +93,8 @@ export function InteractiveTour() {
                       <img 
                         src={tabs[activeTab].image} 
                         alt={tabs[activeTab].title}
+                        loading="lazy"
+                        decoding="async"
                         className="w-full h-full object-cover object-left-top"
                       />
                     </motion.div>

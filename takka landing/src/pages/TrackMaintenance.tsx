@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { ScanLine, AlertCircle, User, GitCommitVertical, Package, Wrench, CheckCircle2, Activity, Truck, RadioTower, MessageCircle } from 'lucide-react';
 import { useTheme } from '../components/ThemeProvider';
+import { getWhatsAppUrl, trackWhatsAppContact } from '../lib/tracking';
 import './TrackMaintenance.css';
 
 const SUPABASE_URL = 'https://hoohxkrrndtfpwsrnpyr.supabase.co';
@@ -309,7 +310,8 @@ export function TrackMaintenance() {
               </div>
 
               <div className="flex items-center justify-center gap-4 sm:gap-5">
-                <a href="https://wa.me/201037230660" target="_blank" rel="noopener noreferrer" aria-label="واتساب"
+                <a href={getWhatsAppUrl()} target="_blank" rel="noopener noreferrer" aria-label="واتساب"
+                   onClick={() => trackWhatsAppContact('track_maintenance_whatsapp')}
                    className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl flex items-center justify-center bg-[var(--surface2)] border border-[var(--line)] hover:border-[#2E8B6F] hover:-translate-y-0.5 transition-all">
                   <MessageCircle className="w-6 h-6 sm:w-7 sm:h-7" style={{ color: '#2E8B6F' }} />
                 </a>

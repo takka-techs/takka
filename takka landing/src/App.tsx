@@ -3,25 +3,14 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import { useEffect } from "react";
 import { ThemeProvider } from "./components/ThemeProvider";
-import { Preloader } from "./components/Preloader";
 import { Navbar } from "./components/Navbar";
-import { Hero } from "./components/Hero";
-import { TrustMarquee } from "./components/TrustMarquee";
-import { TargetAudience } from "./components/TargetAudience";
-import { VideoDemo } from "./components/VideoDemo";
-import { BentoGrid } from "./components/BentoGrid";
-import { InteractiveTour } from "./components/InteractiveTour";
-import { MaintenanceFlow } from "./components/MaintenanceFlow";
-import { Stats } from "./components/Stats";
-import { Integrations } from "./components/Integrations";
-import { PainPoints } from "./components/PainPoints";
-import { SecurityFeatures } from "./components/SecurityFeatures";
-import { Pricing } from "./components/Pricing";
-import { FAQ } from "./components/FAQ";
-import { FinalCTA } from "./components/FinalCTA";
 import { Footer } from "./components/Footer";
 import { ScrollToTop } from "./components/ScrollToTop";
+import { FloatingWhatsApp } from "./components/FloatingWhatsApp";
+import { Home as HomeContent } from "./pages/Home";
+import { initFacebookPixel } from "./lib/tracking";
 
 import { motion, useScroll } from "motion/react";
 
@@ -36,8 +25,12 @@ import { TrackMaintenance } from "./pages/TrackMaintenance";
 
 import "./i18n";
 
-function Home() {
+function HomePage() {
   const { scrollYProgress } = useScroll();
+
+  useEffect(() => {
+    document.title = "تكة لمحلات الموبايل | ليه تعقّدها وهي ممكن تخلص بتكة";
+  }, []);
 
   return (
     <>
@@ -56,57 +49,27 @@ function Home() {
 
       <Navbar />
 
-      <main>
-        <Hero />
-
-        <TrustMarquee />
-
-        <TargetAudience />
-
-        <VideoDemo />
-
-        <div id="features">
-          <BentoGrid />
-        </div>
-
-        <div id="tour">
-          <InteractiveTour />
-          <MaintenanceFlow />
-        </div>
-
-        <Stats />
-
-        <Integrations />
-
-        <div id="why-us">
-          <PainPoints />
-          <SecurityFeatures />
-        </div>
-
-        <div id="pricing">
-          <Pricing />
-          <FAQ />
-        </div>
-
-        <FinalCTA />
-      </main>
+      <HomeContent />
 
       <Footer />
 
       <ScrollToTop />
+      <FloatingWhatsApp />
     </>
   );
 }
 
 export default function App() {
+  useEffect(() => {
+    initFacebookPixel();
+  }, []);
+
   return (
     <ThemeProvider>
       <Router>
-        <Preloader />
-
         <Routes>
           {/* الصفحة الرئيسية */}
-          <Route path="/" element={<Home />} />
+          <Route path="/" element={<HomePage />} />
 
           {/* تغيير كلمة المرور */}
           <Route

@@ -6,30 +6,30 @@ export function Integrations() {
   const { t } = useTranslation();
 
   const tools = [
-    { name: t('integrations.tool.1'), icon: <MessageCircle className="w-8 h-8 text-[#25D366]" />, pos: "top-0 ltr:left-[10%] rtl:right-[10%]", delay: 0 },
-    { name: t('integrations.tool.2'), icon: <Printer className="w-8 h-8 text-blue-400" />, pos: "bottom-0 ltr:left-[10%] rtl:right-[10%]", delay: 0.5 },
-    { name: t('integrations.tool.3'), icon: <ScanBarcodeIcon className="w-8 h-8 text-purple-400" />, pos: "top-0 ltr:right-[10%] rtl:left-[10%]", delay: 1 },
-    { name: t('integrations.tool.4'), icon: <Smartphone className="w-8 h-8 text-red-500" />, pos: "bottom-0 ltr:right-[10%] rtl:left-[10%]", delay: 1.5 },
+    { name: t('integrations.tool.1'), icon: <MessageCircle className="w-7 h-7 sm:w-8 sm:h-8 text-[#25D366]" />, pos: "top-0 ltr:left-[4%] rtl:right-[4%] sm:ltr:left-[10%] sm:rtl:right-[10%]", delay: 0 },
+    { name: t('integrations.tool.2'), icon: <Printer className="w-7 h-7 sm:w-8 sm:h-8 text-blue-400" />, pos: "bottom-0 ltr:left-[4%] rtl:right-[4%] sm:ltr:left-[10%] sm:rtl:right-[10%]", delay: 0.5 },
+    { name: t('integrations.tool.3'), icon: <ScanBarcodeIcon className="w-7 h-7 sm:w-8 sm:h-8 text-purple-400" />, pos: "top-0 ltr:right-[4%] rtl:left-[4%] sm:ltr:right-[10%] sm:rtl:left-[10%]", delay: 1 },
+    { name: t('integrations.tool.4'), icon: <Smartphone className="w-7 h-7 sm:w-8 sm:h-8 text-red-500" />, pos: "bottom-0 ltr:right-[4%] rtl:left-[4%] sm:ltr:right-[10%] sm:rtl:left-[10%]", delay: 1.5 },
   ];
 
   return (
-    <section className="py-32 bg-background relative overflow-hidden">
-      <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-[0.03] mix-blend-overlay"></div>
+    <section className="py-20 sm:py-32 bg-background relative overflow-hidden">
+      <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-[0.03] mix-blend-overlay pointer-events-none"></div>
       
       <div className="container mx-auto px-4 relative z-10 text-center">
-        <h2 className="text-4xl md:text-5xl font-bold mb-6 text-foreground">{t('integrations.title')}</h2>
-        <p className="text-xl text-muted-foreground mb-24 max-w-2xl mx-auto">{t('integrations.desc')}</p>
+        <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-6 text-foreground">{t('integrations.title')}</h2>
+        <p className="text-lg sm:text-xl text-muted-foreground mb-16 sm:mb-24 max-w-2xl mx-auto">{t('integrations.desc')}</p>
 
-        <div className="relative max-w-4xl mx-auto h-[400px]">
+        <div className="relative max-w-4xl mx-auto h-[340px] sm:h-[400px]">
           
           {/* Center Logo */}
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20">
             <motion.div 
                animate={{ scale: [1, 1.05, 1], boxShadow: ["0 0 20px rgba(212,175,55,0.2)", "0 0 60px rgba(212,175,55,0.6)", "0 0 20px rgba(212,175,55,0.2)"] }}
                transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-               className="w-32 h-32 bg-secondary rounded-3xl border-2 border-[var(--color-takka-gold)] flex items-center justify-center p-4 relative"
+               className="w-24 h-24 sm:w-32 sm:h-32 bg-secondary rounded-3xl border-2 border-[var(--color-takka-gold)] flex items-center justify-center p-4 relative"
             >
-               <span className="text-3xl font-black text-gold-gradient">تكّة</span>
+               <span className="text-2xl sm:text-3xl font-black text-gold-gradient">تكّة</span>
                
                {/* Pulsing rings */}
                <motion.div 

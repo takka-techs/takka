@@ -72,6 +72,8 @@ export function VideoDemo() {
         >
           <iframe
              src="https://drive.google.com/file/d/1MbnM5RsxMqoRy3aThny4cBYocPR0fKF4/preview"
+             title={t('video.title')}
+             loading="lazy"
              className="w-full h-full object-cover border-0 z-10 relative"
              allow="autoplay"
              allowFullScreen

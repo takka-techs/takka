@@ -18,7 +18,7 @@ export function PainPoints() {
   ];
 
   return (
-    <section className="py-32 bg-background relative overflow-hidden" id="why-us">
+    <section className="py-20 sm:py-32 bg-background relative overflow-hidden" id="why-us">
       <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-5 mix-blend-overlay"></div>
       <div className="container mx-auto px-4 relative z-10">
         <div className="text-center mb-20 fade-in-up">
@@ -55,7 +55,7 @@ export function PainPoints() {
                   whileInView={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.2 + i * 0.1 }}
                   viewport={{ once: true }}
-                  className="flex items-center gap-4 text-xl text-muted-foreground group-hover:text-red-300/80 transition-colors"
+                  className="flex items-center gap-4 text-base sm:text-xl text-muted-foreground group-hover:text-red-300/80 transition-colors"
                 >
                   <span className="w-2 h-2 rounded-full bg-red-500/50"></span>
                   {point}
@@ -90,7 +90,7 @@ export function PainPoints() {
                   whileInView={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.4 + i * 0.1 }}
                   viewport={{ once: true }}
-                  className="flex items-center gap-4 text-xl text-foreground font-medium"
+                  className="flex items-center gap-4 text-base sm:text-xl text-foreground font-medium"
                 >
                   <CheckCircle2 className="w-6 h-6 text-[var(--color-takka-gold)] flex-shrink-0" />
                   {point}
